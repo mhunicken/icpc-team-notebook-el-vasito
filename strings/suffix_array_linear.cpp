@@ -36,7 +36,7 @@ vector<int> constructSA(vector<int>& s, int up){
 			if(eq&&(l==n||s[l]!=s[r]))eq=false;
 			rs[lm[sl2[i]]]=ru+=!eq;
 		}
-		vector<int> rsa=constructSA(rs,ru);
+		vector<int> rsa=constructSA(rs,ru+1);
 		fore(i,0,m)sl2[i]=lms[rsa[i]];
 		ind(sl2);
 	}
@@ -44,6 +44,7 @@ vector<int> constructSA(vector<int>& s, int up){
 }
 
 vector<int> constructSA(string& s){
-	vector<int> v(ALL(s));
+	vector<int> v(SZ(s));
+	fore(i,0,SZ(s))v[i]=(unsigned char)s[i];
 	return constructSA(v,256);
 }
